@@ -1,1 +1,3 @@
+dist/
+tests/out/
 tests/out-device/
