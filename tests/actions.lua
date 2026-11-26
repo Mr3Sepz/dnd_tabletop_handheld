@@ -1,7 +1,7 @@
 -- Aktionen gegen den echten Server; tools/verify.js prüft danach den Spielstand.
 local function join(t)
   t:wait(0.4)
-  t:press("a") t:wait(0.2) t:type("127.0.0.1:7777") t:press("start")
+  t:press("a") t:wait(0.2) t:type(os.getenv("DNDH_SERVER") or "127.0.0.1:7788") t:press("start")
   t:until_(function() return App.screen.mode == "seats" end, 8)
   t:press("a") t:wait(0.3) t:type("Len") t:press("start")
   t:until_(function() return App.screen.session and App.screen.session.state end, 10)

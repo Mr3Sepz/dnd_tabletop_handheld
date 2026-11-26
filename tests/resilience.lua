@@ -1,8 +1,8 @@
 -- Nacht, Drehen, privater Chat, Schaden, Neustart des Servers, Szenenwechsel, Platz freigeben.
-local function dm(cmd) os.execute("cd /home/claude/dnd_handheld && node tools/dmdo.js " .. cmd) end
+local function dm(cmd) os.execute("cd \"" .. os.getenv("HANDHELD_ROOT") .. "\" && node tools/dmdo.js " .. cmd) end
 return function(t)
   t:wait(0.4)
-  t:press("a") t:wait(0.2) t:type("127.0.0.1:7777") t:press("start")
+  t:press("a") t:wait(0.2) t:type(os.getenv("DNDH_SERVER") or "127.0.0.1:7788") t:press("start")
   t:until_(function() return App.screen.mode == "seats" end, 8)
   t:press("a") t:wait(0.3) t:type("Len") t:press("start")
   t:until_(function() return App.screen.session and App.screen.session.state end, 10)
@@ -16,7 +16,7 @@ return function(t)
   dm("damage") t:wait(1.0)
   t:press("r1") t:wait(0.6)
   t:shot("r04-am-boden")
-  os.execute("/home/claude/dnd_handheld/tools/server-restart.sh")
+  os.execute("\"" .. os.getenv("HANDHELD_ROOT") .. "/tools/server-restart.sh\"")
   t:wait(1.0)
   t:shot("r05-getrennt")
   t:until_(function() return App.screen.session and App.screen.session:status() == "online" end, 25)

@@ -5,7 +5,7 @@ return function(t)
   -- "+ Neuer Server" ist der erste wählbare Eintrag ohne gespeicherte Server
   t:press("a")
   t:wait(0.2)
-  t:type("127.0.0.1:7777")
+  t:type(os.getenv("DNDH_SERVER") or "127.0.0.1:7788")
   t:shot("02-tastatur")
   t:press("start")
   t:until_(function() return App.screen.mode == "seats" end, 8)

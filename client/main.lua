@@ -60,6 +60,10 @@ local function layout()
 end
 
 function love.load(args)
+  local ri = { love.graphics.getRendererInfo() }
+  local w, h = love.graphics.getDimensions()
+  print(("[start] DnD-Tabletop %s, LÖVE %d.%d, %s, Renderer: %s %s, Fenster %dx%d"):format(VERSION, love.getVersion(), select(2, love.getVersion()),
+    love.system.getOS(), tostring(ri[1]), tostring(ri[4]), w, h))
   love.keyboard.setKeyRepeat(false)
   love.keyboard.setTextInput(false)
   love.mouse.setVisible(false)
@@ -81,7 +85,17 @@ function love.load(args)
   if script then App.autotest = require("autotest").start(script) end
 end
 
+local perfT = 0
 function love.update(dt)
+  if Input.debug then
+    perfT = perfT + dt
+    if perfT >= 5 then
+      perfT = 0
+      local tab = App.screen and App.screen.tabs and App.screen.tabs[App.screen.tab]
+      print(("[perf] %d FPS, Lua %.1f MB, Texturen %.1f MB, Reiter %s"):format(love.timer.getFPS(), collectgarbage("count") / 1024,
+        love.graphics.getStats().texturememory / 1048576, tab and tab.title or "-"))
+    end
+  end
   Input.update(dt)
   Http.update()
   if App.screen and App.screen.update then App.screen:update(dt) end
@@ -106,6 +120,10 @@ end
 
 function love.resize() layout() end
 
+function love.joystickpressed(j, b) Input.joystickpressed(j, b) end
+function love.joystickadded(j)
+  print(("[input] Controller: %q, Gamepad-Zuordnung: %s, GUID %s"):format(j:getName(), tostring(j:isGamepad()), j:getGUID()))
+end
 function love.gamepadpressed(j, b) Input.gamepadpressed(j, b) end
 function love.gamepadreleased(j, b) Input.gamepadreleased(j, b) end
 function love.gamepadaxis(j, a, v) Input.gamepadaxis(j, a, v) end

@@ -60,6 +60,18 @@ end
 
 function Auto:say(...) print("[autotest]", ...) end
 
+--- Bildrate über einige Sekunden messen und ins Protokoll schreiben
+function Auto:measureFps(label, secs)
+  local frames, t0 = 0, love.timer.getTime()
+  while love.timer.getTime() - t0 < (secs or 3) do
+    frames = frames + 1
+    coroutine.yield()
+  end
+  local fps = frames / (love.timer.getTime() - t0)
+  print(("[autotest] FPS %s: %.1f"):format(label, fps))
+  return fps
+end
+
 function Auto:update(dt)
   if self.waitT > 0 then
     self.waitT = self.waitT - dt

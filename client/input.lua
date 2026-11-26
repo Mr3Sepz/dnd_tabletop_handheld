@@ -65,10 +65,19 @@ function Input.update(dt)
   end
 end
 
-function Input.gamepadpressed(_, button) press(logical(padMap[button]), "pad") end
+Input.debug = os.getenv("DNDH_DEBUG") == "1"
+
+function Input.gamepadpressed(j, button)
+  if Input.debug then print(("[input] Gamepad %q: %s -> %s"):format(j:getName(), button, tostring(logical(padMap[button])))) end
+  press(logical(padMap[button]), "pad")
+end
 function Input.gamepadreleased(_, button) release(logical(padMap[button])) end
 
 local trig = { triggerleft = false, triggerright = false }
+function Input.joystickpressed(j, b)
+  if Input.debug then print(("[input] Joystick %q Knopf %d (Gamepad-Zuordnung: %s)"):format(j:getName(), b, tostring(j:isGamepad()))) end
+end
+
 function Input.gamepadaxis(_, axis, value)
   if axis == "triggerleft" or axis == "triggerright" then
     local on = value > 0.5
@@ -83,6 +92,7 @@ end
 -- Manche Geräte melden L2/R2 als Joystick-Knöpfe ohne Gamepad-Zuordnung: nichts weiter tun.
 
 function Input.keypressed(key)
+  if Input.debug then print("[input] Taste " .. key) end
   local map = Input.textMode and keyMapText or keyMap
   local btn = map[key]
   if btn == "backspace" then

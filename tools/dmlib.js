@@ -1,8 +1,8 @@
 // Entwicklungshelfer: als DM verbinden (nur am Host-Rechner ohne Passwort möglich).
 const path = require('path');
-const REPO = process.env.DND_REPO || '/home/claude/mr3sepz/dnd_tabletop';
+const REPO = process.env.DND_REPO || path.resolve(__dirname, '../../dnd_tabletop');
 const { io } = require(path.join(REPO, 'node_modules/socket.io-client'));
-const URL = process.env.DND_URL || 'http://127.0.0.1:7777';
+const URL = process.env.DND_URL || `http://127.0.0.1:${process.env.DND_PORT || 7788}`;
 
 function dm() {
   return new Promise((resolve, reject) => {

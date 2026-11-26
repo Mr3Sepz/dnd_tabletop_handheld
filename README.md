@@ -72,7 +72,7 @@ love client                      # Client am PC starten (Tastatur: Pfeile, Enter
 tools/build-port.sh              # dist/dndtabletop.love und das PortMaster-ZIP bauen
 ```
 
-Automatische Tests gegen einen echten Server (braucht das Tabletop-Repo daneben, Node.js, LÖVE und Xvfb):
+Automatische Tests gegen einen echten Server (braucht das Tabletop-Repo daneben – sonst `DND_REPO` setzen –, Node.js, LÖVE und Xvfb). Der Testserver läuft auf Port 7788 mit Wegwerf-Spielstand, ein echtes Spiel auf 7777 bleibt unberührt:
 
 ```bash
 tools/restart.sh                 # Testserver mit Szenario (Waldweg, Nebel, Goblins, Initiative, Quests, Weltkarte)
@@ -80,6 +80,8 @@ tests/run.sh tests/tour.lua      # alle Reiter fotografieren → tests/out/
 tests/run.sh tests/actions.lua && node tools/verify.js   # Aktionen ausführen und den Spielstand als DM prüfen
 TIMEOUT=120 tests/run.sh tests/resilience.lua             # Nacht, Drehen, Privatchat, Server-Neustart, Platz freigeben
 ```
+
+Test auf dem echten Gerät per SSH (auch für Coding-Agenten): siehe [`docs/GERAETETEST.md`](docs/GERAETETEST.md).
 
 ### Aufbau
 
