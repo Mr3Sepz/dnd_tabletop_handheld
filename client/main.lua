@@ -7,7 +7,7 @@ local Store = require("store")
 local Http = require("net.http")
 local Assets = require("assets")
 
-VERSION = "1.0.0"
+VERSION = "0.1.0"
 
 local App = { screen = nil, modals = {} }
 _G.App = App
