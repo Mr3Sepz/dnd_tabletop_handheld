@@ -81,8 +81,6 @@ tests/run.sh tests/actions.lua && node tools/verify.js   # Aktionen ausführen u
 TIMEOUT=120 tests/run.sh tests/resilience.lua             # Nacht, Drehen, Privatchat, Server-Neustart, Platz freigeben
 ```
 
-Test auf dem echten Gerät per SSH (auch für Coding-Agenten): siehe [`docs/GERAETETEST.md`](docs/GERAETETEST.md).
-
 ### Aufbau
 
 ```
