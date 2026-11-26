@@ -1,0 +1,35 @@
+{
+  "version": 4,
+  "name": "dndtabletop.zip",
+  "items": [
+    "DnD Tabletop.sh",
+    "dndtabletop"
+  ],
+  "items_opt": [],
+  "attr": {
+    "title": "DnD Tabletop",
+    "porter": [
+      "Mr3Sepz"
+    ],
+    "desc": "Spieler-Client für das selbst gehostete DnD-Tabletop: Karte mit Nebel, eigene Figur bewegen, Charakterbogen, Würfel, Chat, Tagebuch und Weltkarte – per WLAN mit dem Server des DM.",
+    "desc_md": null,
+    "inst": "Ready to run. Der DM startet das Tabletop (github.com/Mr3Sepz/dnd_tabletop); auf dem Handheld die IP-Adresse des DM-Rechners eingeben.",
+    "inst_md": null,
+    "genres": [
+      "rpg"
+    ],
+    "image": null,
+    "rtr": true,
+    "exp": false,
+    "runtime": [],
+    "store": [],
+    "availability": "full",
+    "reqs": [],
+    "arch": [
+      "aarch64",
+      "armhf",
+      "x86_64"
+    ],
+    "min_glibc": ""
+  }
+}
